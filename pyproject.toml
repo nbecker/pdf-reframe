@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-reframe"
+version = "0.1.0"
+description = "Change PDF page frames without scaling their contents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "pdf-reframe contributors" },
+]
+dependencies = [
+  "pikepdf>=9",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Printing",
+]
+
+[project.scripts]
+pdf-reframe = "pdf_reframe.cli:main"
+
+[project.urls]
+Repository = "https://github.com/OWNER/pdf-reframe"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
